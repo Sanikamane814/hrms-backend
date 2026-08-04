@@ -1,8 +1,7 @@
 FROM amazoncorretto:17-alpine
 WORKDIR /app
 COPY . .
-RUN chmod +x mvnw
-RUN ./mvnw clean package -DskipTests
-COPY target/*.jar app.jar
+RUN apk add --no-cache maven
+RUN mvn clean package -DskipTests
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-jar", "target/*.jar"]

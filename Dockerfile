@@ -1,9 +1,12 @@
-FROM amazoncorretto:17-alpine
+
+FROM maven:3.8-openjdk-17 AS build
 WORKDIR /app
 COPY . .
-RUN apk add --no-cache maven
 RUN mvn clean package -DskipTests
-RUN ls -la target/
-COPY target/hrms-backend-1.0.0.jar app.jar
+
+
+FROM amazoncorretto:17-alpine
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
